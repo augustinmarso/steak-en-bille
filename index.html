@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Steak en bille : le jeu</title><meta name="claude:search" content="Mini-jeu humoristique en cinq étapes : une demande en mariage dont le bouton Non s’enfuit, des lentilles à attraper, une ascension en esquivant des steaks, une pluie de bisous, puis le choix d’une soirée au théâtre. Fond crème, écriture au stylo bleu, boutons rouges.">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Steak en bille : le jeu</title><meta name="claude:search" content="Mini-jeu humoristique en cinq étapes : une demande en mariage dont le bouton Non s’enfuit, une course à obstacles façon dinosaure, une ascension en esquivant des steaks, une chute et un bisou, puis le choix d’une soirée au théâtre. Fond crème, écriture au stylo bleu, boutons rouges.">
 <style>
 @font-face{font-family:Bic;src:url(bic.woff2)}@font-face{font-family:Rk;src:url(rk.woff2)}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -13,33 +13,32 @@ button,a.btn{font:700 23px Rk,Georgia,serif;border:0;border-radius:99px;padding:
 #non.f{position:fixed;transition:left .16s ease-out,top .16s ease-out}
 :focus-visible{outline:3px solid #1c3496;outline-offset:3px}
 #mot{min-height:1.5em;margin:0}
-#zone{position:absolute;inset:0;overflow:hidden}
-.l{position:absolute;width:62px;height:52px;padding:0;background:none;touch-action:none}
-.l::before{content:"";position:absolute;inset:6px 8px;border-radius:50%;background:radial-gradient(ellipse at 35% 30%,#cdd68a 0 14%,#98a250 34%,#7c8642);box-shadow:inset 0 0 0 2px #4d5526}
-#haut{position:relative;pointer-events:none}#s2{justify-content:flex-start}
-#steak{position:absolute;bottom:26px;left:50%;width:220px;height:92px;margin-left:-110px;border-radius:50%/58%;background:#8a4a2b;box-shadow:inset 0 0 0 5px #5d2d18;transform:scale(0);transition:transform .25s;pointer-events:none}
-#steak::after{content:"";position:absolute;inset:22px 34px;background:repeating-linear-gradient(115deg,#5d2d18 0 7px,transparent 7px 30px);border-radius:50%}
-#s3{padding:0;justify-content:flex-start}#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:0}
-#hud{position:relative;pointer-events:none;padding:20px;width:100%;display:flex;flex-direction:column;align-items:center}#cons{margin:14px 0 0;transition:opacity .5s}
-#jauge{position:fixed;right:12px;top:22%;height:56%;width:10px;border-radius:9px;background:#e6d9bd;overflow:hidden}#ji{position:absolute;bottom:0;left:0;width:100%;height:0;background:#1c3496}#alt{position:fixed;right:10px;top:calc(78% + 6px);font-size:15px;color:#1c3496}
+.g{padding:0;justify-content:flex-start}.g canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:0}
+.hud{position:relative;pointer-events:none;padding:20px;width:100%;display:flex;flex-direction:column;align-items:center}#cons,#cons2{margin:14px 0 0;transition:opacity .5s}
+#jauge{position:fixed;right:12px;top:22%;height:56%;width:10px;border-radius:9px;background:#e6d9bd;overflow:hidden}#ji{position:absolute;bottom:0;left:0;width:100%;height:0;background:#1c3496}#alt2{position:fixed;right:10px;top:calc(78% + 6px);font-size:15px;color:#1c3496}
+#alt{font-size:20px;color:#1c3496;margin-top:10px}
 .a{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}.a .x{background:#1c3496}
 #s4{justify-content:flex-start;padding-top:5vh}#s4 .a{z-index:3;position:relative}#s4 small,#s5 small{margin-bottom:16px}#s4 p{margin-top:12px}#s4 .a{margin-top:18px}
-#amour{position:absolute;left:50%;bottom:0;width:min(100%,620px,72vh);transform:translateX(-50%);pointer-events:none}#amour img{display:block;width:100%}
+#amour{position:relative;width:min(300px,42vh);margin:60px auto 0;pointer-events:none}#s4{overflow:hidden}
+#duo{position:absolute;left:50%;bottom:0;width:300px;height:270px;margin-left:-150px;pointer-events:none}.p{position:absolute;bottom:6px;width:120px;height:240px;transform:translateY(-110vh)}.p svg{position:absolute;bottom:0;left:0;width:120px}.p img{position:absolute;bottom:100px;left:50%;width:96px;transform:translateX(-50%)}.g{left:14px}.d{right:14px}.p.g img{width:88px;z-index:2}
+.go .g{animation:cg 2.3s forwards}.go .d{animation:cd 2.3s .12s forwards}
+@keyframes cg{0%{transform:translateY(-110vh) rotate(-50deg);animation-timing-function:ease-in}38%{transform:none;animation-timing-function:ease-out}48%{transform:translateY(-46px) rotate(9deg);animation-timing-function:ease-in}58%{transform:none}72%{transform:none;animation-timing-function:ease-in-out}100%{transform:translateX(25px) rotate(9deg)}}
+@keyframes cd{0%{transform:translateY(-110vh) rotate(50deg);animation-timing-function:ease-in}38%{transform:none;animation-timing-function:ease-out}48%{transform:translateY(-46px) rotate(-9deg);animation-timing-function:ease-in}58%{transform:none}72%{transform:none;animation-timing-function:ease-in-out}100%{transform:translateX(-25px) rotate(-9deg)}}#amour img{display:block;width:100%}
 .k{position:absolute;width:38px;height:38px;animation:vole 2.6s ease-out forwards}@keyframes vole{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}12%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(var(--s)) rotate(var(--r));opacity:0}}
-#s5{overflow:auto;justify-content:safe center}#f{width:100%;max-width:380px;margin-top:22px;text-align:left}#f label{display:block;margin:12px 0 6px;color:#1c3496}
+#s5{overflow:auto;justify-content:flex-start}#s5>small{margin-top:auto}#f,#ok{margin-bottom:auto!important}#f{width:100%;max-width:380px;margin-top:22px;text-align:left}#f label{display:block;margin:12px 0 6px;color:#1c3496}
 select,input{width:100%;height:52px;font:700 17px Rk,serif;color:#543016;background:#fffdf7;border:2.5px solid #1c3496;border-radius:10px;padding:0 12px;-webkit-appearance:none;appearance:none}
-#inf{margin:8px 0 0;font-size:15px}#err{margin:8px 0;min-height:1.4em;font-size:15px;color:#b0341f}#f button{width:100%}.t{background:none!important;color:#1c3496;text-decoration:underline;font-size:17px;padding:8px 12px}#cop{min-height:1.4em;margin-top:12px;font-size:15px}
-@media(prefers-reduced-motion:reduce){#non.f,#steak{transition:none}}
+#inf{margin:8px 0 0;font-size:15px}#err{margin:8px 0;min-height:1.4em;font-size:15px;color:#b0341f}#f button{width:100%}.v{background:#fffdf7!important;color:#1c3496!important;box-shadow:inset 0 0 0 3px #1c3496;font-size:18px;padding:13px 22px}#ag{color:#1c3496;margin-top:22px}#ok{padding-bottom:24px}.t{background:none!important;color:#1c3496;text-decoration:underline;font-size:17px;padding:8px 12px}#cop{min-height:1.4em;margin-top:12px;font-size:15px}
+@media(prefers-reduced-motion:reduce){#non.f{transition:none}.go .p{animation-duration:.01s!important;animation-delay:0s!important}}
 </style></head><body>
 <section id="s1"><small>ÉTAPE 1 SUR 5</small><h1>Veux-tu m’épouser, Arthur Mezaluna ?</h1>
 <div class="b"><button id="oui">Oui</button><button id="non">Non</button></div><p id="mot" aria-live="polite"></p></section>
-<section id="s2" hidden><div id="zone"></div><div id="haut"><small>ÉTAPE 2 SUR 5</small><h1 style="font-size:clamp(38px,10vw,64px)">Prépare le repas de noces</h1><p>Attrape 12 lentilles pour former le steak : <span id="n">0</span>/12</p></div><div id="steak"></div></section>
-<section id="s3" hidden><canvas id="c" tabindex="0" aria-label="Jeu : glisse à gauche et à droite pour esquiver"></canvas><div id="hud"><small>ÉTAPE 3 SUR 5</small><h1 style="font-size:clamp(34px,9vw,56px)">Grimpe jusqu’à l’autel</h1><p id="cons">Glisse ton doigt à gauche et à droite.<br>Esquive les steaks et les « Non ».</p><div id="jauge"><i id="ji"></i></div><b id="alt">0 m</b></div></section>
+<section id="s2" class="g" hidden><canvas id="c" tabindex="0" aria-label="Jeu : touche l’écran ou appuie sur espace pour sauter"></canvas><div class="hud"><small>ÉTAPE 2 SUR 5</small><h1 style="font-size:clamp(34px,9vw,56px)">Saute les obstacles</h1><p id="cons">Touche l’écran pour sauter.<br>Évite les têtes.</p><b id="alt">0 / 250 m</b></div></section>
+<section id="s3" class="g" hidden><canvas id="c2" tabindex="0" aria-label="Jeu : glisse à gauche et à droite pour esquiver"></canvas><div class="hud"><small>ÉTAPE 3 SUR 5</small><h1 style="font-size:clamp(34px,9vw,56px)">Grimpe jusqu’à l’autel</h1><p id="cons2">Glisse ton doigt à gauche et à droite.<br>Esquive les steaks et les « Non ».</p><div id="jauge"><i id="ji"></i></div><b id="alt2">0 m</b></div></section>
 <section id="s4" hidden><small>ÉTAPE 4 SUR 5</small><h1>Félicitations, c’est officiel !</h1><p>Augustin Marsollier est végan de toi.</p><p id="r"></p>
-<div class="a"><button id="go5">Choisir notre soirée</button></div><div id="amour" aria-hidden="true"><img src="perso.webp" alt=""></div></section>
+<div class="a"><button id="go5">Choisir notre soirée</button></div><div id="duo" aria-hidden="true"><div class="p g"><svg viewBox="0 0 120 130"><g stroke="#1c3496" stroke-width="4" stroke-linecap="round"><path d="M46 92V124H36M72 92V124H82" fill="none"/><path d="M34 30Q60 16 86 30L92 96H28Z" fill="#fffdf7"/><path d="M34 40H86M32 53H88M31 66H89M30 79H90" /><path d="M86 38Q108 48 112 34" fill="none"/></g></svg><img src="augustin.webp" alt=""></div><div class="p d"><svg viewBox="0 0 120 130"><g stroke="#1c3496" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M46 92V124H36M72 92V124H82" fill="none"/><path d="M34 30Q60 16 86 30L92 96H28Z" fill="#fffdf7"/><path d="M34 38Q12 48 8 34M60 40V94" fill="none"/><path d="M42 24Q60 38 78 24L80 34Q60 46 40 34Z" fill="#ce422c"/></g><g fill="#ce422c"><circle cx="70" cy="56" r="3.5"/><circle cx="70" cy="70" r="3.5"/><circle cx="70" cy="84" r="3.5"/></g></svg><img src="arthur.webp" alt=""></div></div></section>
 <section id="s5" hidden><small>ÉTAPE 5 SUR 5</small><h1 style="font-size:clamp(38px,10.5vw,68px)">Je t’invite à la Comédie-Française</h1>
-<form id="f"><label for="pi">Ta pièce</label><select id="pi"></select><p id="inf"></p><label for="da">Ta date</label><input id="da" type="date" required><p id="err" role="alert"></p><button>Je choisis ça</button></form>
-<div id="ok" hidden><p id="bil"></p><div class="a"><button id="env">Envoyer à Augustin</button><a class="btn x" id="lien" target="_blank" rel="noopener">Voir les places</a></div><p id="cop" role="status"></p><div class="a"><button class="t" id="mod">Changer</button><button class="t" id="re">Rejouer</button></div></div></section>
+<form id="f"><label for="pi">Ta pièce</label><select id="pi"></select><p id="inf"></p><label for="da">Ta date</label><select id="da"></select><p id="err" role="alert"></p><button>Je choisis ça</button></form>
+<div id="ok" hidden><div id="amour" aria-hidden="true"><img src="perso.webp" alt=""></div><p id="bil"></p><div class="a"><button id="env">Envoyer à Augustin</button><a class="btn x" id="lien" target="_blank" rel="noopener">Voir les places</a></div><p id="ag">Ajouter à mon agenda</p><div class="a" style="margin-top:8px"><a class="btn v" id="gag" target="_blank" rel="noopener">Google Agenda</a><button class="v" id="ics">iPhone et autres</button></div><p id="cop" role="status"></p><div class="a"><button class="t" id="mod">Changer</button><button class="t" id="re">Rejouer</button></div></div></section>
 <script>
 const $=i=>document.getElementById(i),non=$('non'),oui=$('oui');let k=0,last=0,tm;
 const M=['Raté.','Presque.','Il est timide.','Essaie l’autre, il ne bouge pas.','Même les lentilles y croient.','Il court plus vite que toi.','Le traiteur est déjà payé.','Un indice : trois lettres, commence par O.'];
@@ -60,26 +59,53 @@ addEventListener('pointermove',e=>{if($('s1').hidden)return;const r=non.getBound
 non.addEventListener('pointerdown',e=>{e.preventDefault();fuir(e.clientX,e.clientY)});
 non.addEventListener('click',e=>{e.preventDefault();if(e.detail)return;last=0;const r=non.getBoundingClientRect();fuir(r.left,r.top)});
 addEventListener('resize',()=>{non.classList.remove('f');non.style.left=non.style.top=''});
-let n,L=[],raf,pv;
-oui.onclick=()=>{$('s1').hidden=true;$('s2').hidden=false;n=0;$('n').textContent=0;$('steak').style.transform='scale(0)';pv=0;L=[];raf=requestAnimationFrame(tour)};
-let der=0;
-function tour(t){
-  const z=$('zone'),W=z.clientWidth,H=z.clientHeight,dt=Math.min((t-der)/1000||0,.05);der=t;
-  if(t>pv&&L.length<7){pv=t+480;const b=document.createElement('button');b.className='l';b.setAttribute('aria-label','Lentille');const l={b,x:8+Math.random()*(W-78),y:-50,v:110+Math.random()*90,w:Math.random()*6};
-    b.onclick=b.onpointerdown=()=>{if(l.ok)return;l.ok=1;b.remove();L=L.filter(o=>o!==l);n++;$('n').textContent=n;$('steak').style.transform='scale('+(.25+n/16)+')';if(n>=12){cancelAnimationFrame(raf);raf=0;L.forEach(o=>o.b.remove());setTimeout(()=>{$('s2').hidden=true;grimper()},450)}};
-    z.append(b);L.push(l)}
-  for(const l of [...L]){l.y+=l.v*dt;l.b.style.transform=`translate(${l.x+Math.sin(l.y/50+l.w)*10}px,${l.y}px)`;if(l.y>H){l.b.remove();L=L.filter(o=>o!==l)}}
-  if(n<12)raf=requestAnimationFrame(tour);
+let chocs=0;oui.onclick=()=>{$('s1').hidden=true;chocs=0;courir()};
+// etape 2 : la course
+const cv=$('c'),x2=cv.getContext('2d'),BUT=250,img=n=>{const i=new Image();i.src=n;return i},iA=img('arthur.webp'),iF=img('tete.webp'),iP=img('perso.webp');
+let J,tenu=0;const coeur=new Path2D('M20 35C-6 17 3-1 13 1Q18 2 20 8Q22 2 27 1C37-1 46 17 20 35Z');
+function courir(){$('s2').hidden=false;$('cons').innerHTML='Touche l’écran pour sauter.<br>Évite les têtes.';$('cons').style.opacity=1;J={m:0,t:0,y:0,v:0,o:[],pv:1.8,inv:0,ch:0,der:0,fin:0,dx:0};tenu=0;cv.focus({preventScroll:true});requestAnimationFrame(tourne)}
+function saute(){tenu=1;if(J&&J.y<=0&&!J.fin){J.v=900;J.y=.1}}
+const lache=()=>{tenu=0;if(J&&J.v>430)J.v=430};
+cv.addEventListener('pointerdown',e=>{e.preventDefault();saute()});addEventListener('pointerup',lache);addEventListener('pointercancel',lache);
+addEventListener('keydown',e=>{if($('s2').hidden||!['Space','ArrowUp'].includes(e.code))return;e.preventDefault();if(!e.repeat)saute()});addEventListener('keyup',e=>{if(['Space','ArrowUp'].includes(e.code))lache()});
+function coureur(x,sol,t,air){
+  x2.save();x2.translate(x,sol);x2.lineCap='round';x2.strokeStyle='#1c3496';x2.lineWidth=5;
+  const p=air?.9:Math.sin(t*17);for(const s of[1,-1]){const q=p*s;x2.beginPath();x2.moveTo(s*6,-24);x2.lineTo(s*4+q*9,-12);x2.lineTo(s*2+q*15,Math.min(-3,-3-Math.max(0,q)*7));x2.lineTo(s*2+q*15+8,Math.min(-3,-3-Math.max(0,q)*7));x2.stroke()}
+  x2.translate(0,air?0:-Math.abs(p)*3);x2.fillStyle='#fffdf7';x2.lineWidth=3;x2.beginPath();x2.ellipse(0,-34,19,17,0,0,7);x2.fill();x2.stroke();x2.fillStyle='#ce422c';for(const y of[-34,-26]){x2.beginPath();x2.arc(6,y,2,0,7);x2.fill()}
+  if(iA.complete&&iA.naturalWidth){x2.rotate(air?-.08:p*.03);x2.drawImage(iA,-34,-121,68,78)}x2.restore()}
+function tourne(t){
+  const D=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==Math.round(W*D)||cv.height!==Math.round(H*D)){cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
+  const dt=Math.min((t-J.der)/1000||0,.04);J.der=t;J.t+=dt;J.inv=Math.max(0,J.inv-dt);
+  const vit=(230+J.m*.36)*(J.fin?Math.max(0,1-J.fin/.8):1),sol=Math.min(H*.76,H-70),px=Math.max(56,W*.2)-(J.fin?Math.min(1,J.fin)*12:0);
+  J.dx+=vit*dt;if(J.t>3.5)$('cons').style.opacity=0;
+  if(J.m<BUT)J.m=Math.min(BUT,J.m+vit*dt/18);else J.fin+=dt;
+  if(J.y>0||J.v>0){J.v-=2650*dt;J.y+=J.v*dt;if(J.y<=0){J.y=0;J.v=0}}
+  J.pv-=dt;if(J.pv<=0&&J.m<BUT-28){const g=46+Math.random()*16;J.o.push({x:W+50,g,p:Math.random()*6});J.pv=1.15+Math.random()*.95}
+  for(const o of J.o){o.x-=vit*dt;if(!J.inv&&!J.fin&&Math.abs(o.x-px)<o.g*.36+20&&J.y<o.g*1.27*.78){J.inv=1.5;J.ch++;J.m=Math.max(0,J.m-35)}}
+  J.o=J.o.filter(o=>o.x>-60);
+  x2.setTransform(D,0,0,D,0,0);x2.clearRect(0,0,W,H);x2.lineCap='round';
+  x2.strokeStyle='#cdbf9f';x2.lineWidth=2.5;for(let i=0;i<4;i++){const L=W+140,x=(((i*190-J.dx*.18)%L)+L)%L-70,y=sol-190-(i%3)*48;x2.beginPath();x2.arc(x,y,13,Math.PI,0);x2.arc(x+24,y,17,Math.PI*1.1,0);x2.arc(x+48,y,11,Math.PI*1.1,0);x2.stroke()}
+  x2.strokeStyle='#1c3496';x2.lineWidth=3;x2.beginPath();x2.moveTo(0,sol);x2.lineTo(W,sol);x2.stroke();
+  for(let i=0;i<W/34+2;i++){const n=i+Math.floor(J.dx/34),x=i*34-J.dx%34,y=sol+14+(n*37%4)*11;x2.fillStyle=n%3?'#8f9a4c':'#76823d';x2.beginPath();x2.ellipse(x,y,6,4.3,n,0,7);x2.fill()}
+  for(const o of J.o){const h=o.g*1.27,b=Math.abs(Math.sin(J.t*7+o.p))*5;if(iF.complete&&iF.naturalWidth){x2.save();x2.translate(o.x,sol-h/2+3-b);x2.rotate(Math.sin(J.t*7+o.p)*.1);x2.drawImage(iF,-o.g/2,-h/2,o.g,h);x2.restore()}}
+  if(J.fin&&iP.naturalWidth){const e=1-Math.pow(1-Math.min(1,J.fin/.9),3),w=Math.min(W*.74,430),h=w*iP.naturalHeight/iP.naturalWidth,x=W-(w+4)*e;x2.drawImage(iP,x,sol-h+h*.06,w,h);
+    for(let i=0;i<9;i++){const q=((J.fin*.55+i/9)%1),a=Math.min(1,J.fin)*(1-q);x2.save();x2.globalAlpha=a;x2.translate(x+w*.38+Math.sin(i*2.4+q*4)*w*.17,sol-h*.72-q*170);x2.scale(.5+q*.6,.5+q*.6);x2.translate(-20,-18);x2.fillStyle='#ce422c';x2.fill(coeur);x2.restore()}
+    $('cons').textContent='Augustin t’attendait.';$('cons').style.opacity=1}
+  if(!(J.inv&&Math.floor(J.t*12)%2))coureur(px,sol-J.y,J.fin>.8?0:J.t,J.y>0);
+  $('alt').textContent=Math.round(J.m)+' / '+BUT+' m';
+  if(J.fin>3.6){$('s2').hidden=true;chocs=J.ch;grimper()}
+  else requestAnimationFrame(tourne)
 }
+let grimper;{
 // etape 3 : l'ascension
-const cv=$('c'),x2=cv.getContext('2d'),tete=new Image();tete.src='tete.webp';
+const cv=$('c2'),x2=cv.getContext('2d'),tete=iA;
 let J,rg,touches={};
 function rr(x,y,w,h,q){x2.beginPath();x2.moveTo(x+q,y);x2.arcTo(x+w,y,x+w,y+h,q);x2.arcTo(x+w,y+h,x,y+h,q);x2.arcTo(x,y+h,x,y,q);x2.arcTo(x,y,x+w,y,q);x2.closePath()}
-function grimper(){
-  $('s3').hidden=false;$('cons').style.opacity=1;
+grimper=function(){
+  $('s3').hidden=false;$('cons2').style.opacity=1;
   J={alt:0,t:0,x:.5,cx:.5,o:[],pv:1.6,inv:0,ch:0,der:0,fin:0};cv.focus({preventScroll:true});rg=requestAnimationFrame(monte)
 }
-const vise=e=>{const q=cv.getBoundingClientRect();J.cx=(e.clientX-q.left)/q.width};
+const vise=e=>{if(!J)return;const q=cv.getBoundingClientRect();J.cx=(e.clientX-q.left)/q.width};
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);vise(e)});cv.addEventListener('pointermove',vise);
 addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')&&!$('s3').hidden){touches[e.key]=1;e.preventDefault()}});addEventListener('keyup',e=>delete touches[e.key]);
 function monte(t){
@@ -87,14 +113,14 @@ function monte(t){
   const dt=Math.min((t-J.der)/1000||0,.05);J.der=t;J.t+=dt;J.inv=Math.max(0,J.inv-dt);
   if(touches.ArrowLeft)J.cx-=1.1*dt;if(touches.ArrowRight)J.cx+=1.1*dt;
   const tw=Math.min(84,W*.21),th=tw*1.27,mg=tw/2/W+.01;J.cx=Math.max(mg,Math.min(1-mg,J.cx));J.x+=(J.cx-J.x)*Math.min(1,dt*13);
-  if(J.t>2.5)$('cons').style.opacity=0;
+  if(J.t>2.5)$('cons2').style.opacity=0;
   if(J.alt<100)J.alt=Math.min(100,J.alt+4.6*dt);else J.fin+=dt;
   const px=J.x*W,base=H*.72,cible=H*.30,py=J.fin?base+(cible-base)*Math.min(1,J.fin/.9):base+Math.sin(J.t*5)*4;
   J.pv-=dt;
   if(J.pv<=0&&J.alt<92){J.pv=.86-J.alt*.0036;const non=Math.random()<.45,w=non?82:66,h=non?40:46;let ox=Math.random()<.4?px-w/2:Math.random()*(W-w);
     J.o.push({non,w,h,x:Math.max(0,Math.min(W-w,ox)),y:-60,v:H*(.30+J.alt*.0016)+Math.random()*50,d:non?(Math.random()-.5)*90:0,a:Math.random()*6,s:non?0:(Math.random()-.5)*3})}
   for(const o of J.o){o.y+=o.v*dt;o.x+=o.d*dt;if(o.x<0||o.x>W-o.w)o.d*=-1;o.a+=o.s*dt;
-    if(!J.inv&&!J.fin&&Math.abs(o.x+o.w/2-px)<o.w*.40+tw*.33&&Math.abs(o.y+o.h/2-py)<o.h*.38+th*.36){J.inv=1.3;J.ch++;J.alt=Math.max(0,J.alt-12);o.y=H+99}}
+    if(!J.inv&&!J.fin&&Math.abs(o.x+o.w/2-px)<o.w*.40+tw*.33&&Math.abs(o.y+o.h/2-py)<o.h*.38+th*.36){J.inv=1.3;J.ch++;J.alt=Math.max(0,J.alt-6);o.y=H+99}}
   J.o=J.o.filter(o=>o.y<H+60);
   x2.setTransform(D,0,0,D,0,0);x2.clearRect(0,0,W,H);
   // nuages au stylo
@@ -114,25 +140,35 @@ function monte(t){
     x2.fillStyle='#98a250';x2.strokeStyle='#4d5526';x2.lineWidth=2;x2.beginPath();x2.ellipse(0,th*.5,tw*.52,tw*.2,0,0,7);x2.fill();x2.stroke();
     if(tete.complete&&tete.naturalWidth)x2.drawImage(tete,-tw/2,-th/2,tw,th);x2.restore();
     if(!J.fin){x2.strokeStyle='#1c3496';x2.lineWidth=2.5;for(const k of[-1,0,1]){x2.beginPath();x2.moveTo(px+k*16,py+th*.72+Math.abs(k)*-4);x2.lineTo(px+k*16,py+th*.72+14+(Math.sin(J.t*18+k)*5));x2.stroke()}}}
-  $('ji').style.height=J.alt+'%';$('alt').textContent=Math.round(J.alt)+' m';
-  if(J.fin>1.7){$('s3').hidden=true;$('s4').hidden=false;bisous();$('r').textContent=(k?'Le « Non » s’est enfui '+k+' fois. ':'Dit sans hésiter. ')+(J.ch?'Autel atteint après '+J.ch+(J.ch>1?' chutes.':' chute.'):'Autel atteint sans une seule chute.')}
+  $('ji').style.height=J.alt+'%';$('alt2').textContent=Math.round(J.alt)+' m';
+  if(J.fin>1.5){const n=chocs+J.ch;$('s3').hidden=true;$('s4').hidden=false;chute();$('r').textContent=(k?'Le « Non » s’est enfui '+k+' fois. ':'Dit sans hésiter. ')+(n?n+(n>1?' chocs en route.':' choc en route.'):'Pas un seul choc en route.')}
   else rg=requestAnimationFrame(monte)
 }
-const PI=[["Les Fourberies de Scapin", "Molière", "Salle Richelieu", "2026-10-27", "2027-01-17", "les-fourberies-de-scapin"], ["L’Événement", "Annie Ernaux", "Théâtre du Vieux-Colombier", "2027-01-12", "2027-01-31", "levenement"], ["Le Cid", "Corneille", "Salle Richelieu", "2027-01-15", "2027-06-01", "le-cid"], ["L’Avare", "Molière", "Salle Richelieu", "2026-11-30", "2027-03-09", "lavare"], ["L’École de danse", "Goldoni", "Salle Richelieu", "2026-12-18", "2027-03-22", "lecole-de-danse"], ["Hécube, pas Hécube", "Tiago Rodrigues", "Salle Richelieu", "2027-01-28", "2027-04-18", "hecube-pas-hecube"], ["La Fournaise", "Ananda Devi", "Studio-Théâtre", "2027-02-04", "2027-03-14", "la-fournaise"], ["Berlin mon garçon", "Marie NDiaye", "Théâtre du Vieux-Colombier", "2027-02-24", "2027-03-26", "berlin-mon-garcon"], ["La vie est un songe", "Calderón", "Salle Richelieu", "2027-03-11", "2027-06-20", "la-vie-est-un-songe"], ["La Rose, la Bête et l’Enfant", "Simon Falguières", "Studio-Théâtre", "2027-04-01", "2027-05-23", "la-rose-la-bete-et-lenfant"], ["Les Femmes savantes", "Molière", "Salle Richelieu", "2027-04-02", "2027-07-15", "les-femmes-savantes"], ["Le Bourgeois gentilhomme", "Molière", "Salle Richelieu", "2027-04-16", "2027-07-25", "le-bourgeois-gentilhomme"], ["Après-guerre", "d’après Simone de Beauvoir", "Théâtre du Vieux-Colombier", "2027-04-21", "2027-05-30", "apres-guerre"], ["Déshonorée", "Saverio La Ruina", "Théâtre 14", "2027-04-27", "2027-05-09", "deshonoree"], ["L’Envers du music-hall", "Colette", "Studio-Théâtre", "2027-05-27", "2027-06-27", "lenvers-du-music-hall"], ["Ce que j’appelle oubli", "Laurent Mauvignier", "Studio-Théâtre", "2027-06-02", "2027-07-04", "ce-que-jappelle-oubli"], ["Les Fausses Confidences", "Marivaux", "Salle Richelieu", "2027-06-03", "2027-07-25", "les-fausses-confidences"], ["La Souricière", "Agatha Christie", "Théâtre du Vieux-Colombier", "2027-06-09", "2027-07-18", "la-souriciere"], ["La Tour de Nesle", "Alexandre Dumas", "Jardin des Tuileries", "2027-07-06", "2027-07-31", "la-tour-de-nesle"]];
+}
+let ct;function chute(){const z=$('duo');z.classList.remove('go');z.offsetWidth;z.classList.add('go');clearTimeout(ct);ct=setTimeout(()=>bisous($('duo'),'50%','41%','s4'),2300)}
+const PI=[["Le Cid","Corneille","Salle Richelieu","le-cid",[["2027-01-16","20:30","M"],["2027-01-18","20:30","M"],["2027-01-20","20:30","M"],["2027-01-24","14:00","M"],["2027-01-25","20:30","M"],["2027-01-29","20:30","L"],["2027-01-31","20:30","M"],["2027-02-05","20:30","M"],["2027-02-07","20:30","M"],["2027-02-09","20:30","M"],["2027-02-13","14:00","M"],["2027-02-14","20:30","M"],["2027-02-18","20:30","M"],["2027-02-20","20:30","M"],["2027-02-24","20:30","M"],["2027-02-26","20:30","M"],["2027-02-28","20:30","M"]]],["L’Avare","Molière","Salle Richelieu","lavare",[["2027-01-02","14:00","M"],["2027-01-04","20:30","M"],["2027-01-09","14:00","M"],["2027-01-10","20:30","M"],["2027-01-19","20:30","L"],["2027-01-21","20:30","M"],["2027-01-23","14:00","M"],["2027-01-26","20:30","M"],["2027-01-31","14:00","M"],["2027-02-01","20:30","M"],["2027-02-06","14:00","M"],["2027-02-11","20:30","M"],["2027-02-13","20:30","M"],["2027-02-20","14:00","M"],["2027-02-22","20:30","M"],["2027-02-27","20:30","M"]]],["Les Fourberies de Scapin","Molière","Salle Richelieu","les-fourberies-de-scapin",[["2027-01-01","20:30","M"],["2027-01-03","20:30","M"],["2027-01-07","20:30","M"],["2027-01-10","14:00","M"],["2027-01-13","20:30","M"],["2027-01-17","20:30","M"]]],["Ruy Blas","Victor Hugo","Salle Richelieu","ruy-blas",[["2027-01-03","14:00","M"],["2027-01-08","20:30","M"],["2027-01-11","20:30","M"],["2027-01-17","14:00","M"],["2027-01-23","20:30","M"],["2027-01-27","20:30","M"]]],["L’École de danse","Goldoni","Salle Richelieu","lecole-de-danse",[["2027-01-01","14:00","M"],["2027-01-02","20:30","M"],["2027-01-05","20:30","M"],["2027-01-09","20:30","M"],["2027-01-12","20:30","M"],["2027-01-14","20:30","M"],["2027-01-16","14:00","M"],["2027-01-22","20:30","L"],["2027-01-24","20:30","M"],["2027-01-30","14:00","M"],["2027-02-03","20:30","M"],["2027-02-06","20:30","M"],["2027-02-08","20:30","M"],["2027-02-14","14:00","M"],["2027-02-19","20:30","M"],["2027-02-21","20:30","M"],["2027-02-23","20:30","M"],["2027-02-27","14:00","M"],["2027-02-28","14:00","M"]]],["Hécube, pas Hécube","Tiago Rodrigues","Salle Richelieu","hecube-pas-hecube",[["2027-01-28","20:30","M"],["2027-01-30","20:30","M"],["2027-02-02","20:30","M"],["2027-02-04","20:30","M"],["2027-02-07","14:00","M"],["2027-02-10","20:30","M"],["2027-02-12","20:30","M"],["2027-02-17","20:30","M"],["2027-02-21","14:00","M"],["2027-02-25","20:30","M"]]],["L’Événement","Annie Ernaux","Théâtre du Vieux-Colombier","levenement",[["2027-01-12","19:00","."],["2027-01-13","20:30","L"],["2027-01-14","20:30","L"],["2027-01-15","20:30","."],["2027-01-16","20:30","L"],["2027-01-17","15:00","L"],["2027-01-19","19:00","L"],["2027-01-20","20:30","L"],["2027-01-21","20:30","L"],["2027-01-22","20:30","L"],["2027-01-23","20:30","L"],["2027-01-24","15:00","."],["2027-01-26","19:00","."],["2027-01-27","20:30","."],["2027-01-28","20:30","."],["2027-01-29","20:30","L"],["2027-01-30","20:30","."],["2027-01-31","15:00","L"]]],["Berlin mon garçon","Marie NDiaye","Théâtre du Vieux-Colombier","berlin-mon-garcon",[["2027-02-25","20:30","."],["2027-02-27","20:30","."],["2027-02-28","15:00","."],["2027-03-10","20:30","."],["2027-03-11","20:30","."],["2027-03-14","15:00","L"],["2027-03-16","19:00","."],["2027-03-18","20:30","."],["2027-03-19","20:30","."],["2027-03-21","15:00","."],["2027-03-23","19:00","L"],["2027-03-24","20:30","."],["2027-03-25","20:30","."],["2027-03-26","20:30","."]]],["La Fournaise","Ananda Devi","Studio-Théâtre","la-fournaise",[["2027-02-12","18:30","."],["2027-02-14","18:30","L"],["2027-02-17","18:30","L"],["2027-02-19","18:30","."],["2027-02-21","18:30","L"],["2027-02-24","18:30","."],["2027-02-26","18:30","L"],["2027-02-27","18:30","L"],["2027-03-03","18:30","."],["2027-03-04","18:30","L"],["2027-03-07","18:30","L"],["2027-03-10","18:30","L"],["2027-03-11","18:30","."],["2027-03-12","18:30","L"]]]];
 // etape 4 : bisous
 let bt;const LEV='<svg viewBox="0 0 40 28"><path d="M2 13C8 4 14 1 17 3Q20 5 23 3C26 1 32 4 38 13C32 24 26 27 20 27S8 24 2 13Z" fill="#ce422c"/><path d="M3 13Q12 10 20 13Q28 10 37 13Q28 17 20 16Q12 17 3 13Z" fill="#7d2218"/></svg>',COE='<svg viewBox="0 0 40 36"><path d="M20 35C-6 17 3-1 13 1Q18 2 20 8Q22 2 27 1C37-1 46 17 20 35Z" fill="#ce422c"/></svg>';
-function bisous(){clearInterval(bt);let i=0;const un=()=>{const z=$('amour');if($('s4').hidden){clearInterval(bt);return}if(z.children.length>26)return;const e=document.createElement('i');e.className='k';e.innerHTML=i++%3?LEV:COE;e.style.left='41%';e.style.top='23%';
-  const g=(-100+Math.random()*115)*Math.PI/180,d=z.clientWidth*(.35+Math.random()*.45);e.style.setProperty('--x',Math.cos(g)*d*.75+'px');e.style.setProperty('--y',Math.sin(g)*d+'px');e.style.setProperty('--s',.9+Math.random()*1.3);e.style.setProperty('--r',(Math.random()*60-30)+'deg');e.onanimationend=()=>e.remove();z.append(e)};un();bt=setInterval(un,130)}
+function bisous(z,gx,gy,sec){clearInterval(bt);let i=0;const un=()=>{if($(sec).hidden){clearInterval(bt);return}if(z.children.length>26)return;const e=document.createElement('i');e.className='k';e.innerHTML=i++%3?LEV:COE;e.style.left=gx;e.style.top=gy;
+  const g=(-165+Math.random()*150)*Math.PI/180,d=z.clientWidth*(.35+Math.random()*.45);e.style.setProperty('--x',Math.cos(g)*d*.75+'px');e.style.setProperty('--y',Math.sin(g)*d+'px');e.style.setProperty('--s',.9+Math.random()*1.3);e.style.setProperty('--r',(Math.random()*60-30)+'deg');e.onanimationend=()=>e.remove();z.append(e)};un();bt=setInterval(un,130)}
 // etape 5 : theatre
 const loc=d=>new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),crt=d=>new Date(d+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'}),auj=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-let msg='';
-PI.forEach((p,i)=>{if(p[4]>=auj())$('pi').add(new Option(p[0]+' ('+p[1]+')',i))});
-function piece(){const p=PI[$('pi').value];if(!p)return;const m=p[3]>auj()?p[3]:auj();$('da').min=m;$('da').max=p[4];if($('da').value<m||$('da').value>p[4])$('da').value='';$('inf').textContent=p[2]+', du '+crt(p[3])+' au '+crt(p[4]);$('err').textContent=''}
+let msg='',soir=null;
+const ST={M:' (dernière minute)',L:' (dernières places)','.':''},ADR={'Salle Richelieu':'1 place Colette, 75001 Paris','Théâtre du Vieux-Colombier':'21 rue du Vieux-Colombier, 75006 Paris','Studio-Théâtre':'99 rue de Rivoli, 75001 Paris'},hh=h=>h.replace(':00',' h').replace(':',' h ');
+PI.forEach((p,i)=>{p[4]=p[4].filter(d=>d[0]>auj());if(p[4].length)$('pi').add(new Option(p[0]+' ('+p[1]+')',i))});
+function piece(){const p=PI[$('pi').value];if(!p)return;$('da').replaceChildren(new Option('Choisis une date',''),...p[4].map((d,i)=>new Option(new Date(d[0]+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'long'})+', '+hh(d[1])+ST[d[2]],i)));$('inf').textContent=p[2];$('err').textContent=''}
 $('pi').onchange=piece;piece();$('f').noValidate=true;
-$('go5').onclick=()=>{$('s4').hidden=true;$('s5').hidden=false;$('f').hidden=false;$('ok').hidden=true};
-$('f').onsubmit=e=>{e.preventDefault();const p=PI[$('pi').value],d=$('da').value;if(!d||d<$('da').min||d>$('da').max){$('err').textContent='Choisis un jour entre le '+crt($('da').min)+' et le '+crt($('da').max)+'.';return}
-  $('bil').textContent=p[0]+', '+loc(d)+'. '+p[2]+'. Envoie ton choix à Augustin, il s’occupe des places.';msg='Oui, je veux t’épouser. Et je veux voir « '+p[0]+' » à la Comédie-Française, '+loc(d)+' ('+p[2]+'). Tu réserves ? '+"https://www.comedie-francaise.fr/2026-2027/"+p[5];$('lien').href="https://www.comedie-francaise.fr/2026-2027/"+p[5];$('cop').textContent='';$('f').hidden=true;$('ok').hidden=false};
+$('go5').onclick=()=>{clearTimeout(ct);clearInterval(bt);$('s4').hidden=true;$('s5').hidden=false;$('f').hidden=false;$('ok').hidden=true};
+$('f').onsubmit=e=>{e.preventDefault();const p=PI[$('pi').value],v=$('da').value;if(!p||v===''){$('err').textContent='Choisis une date.';return}
+  const [d,h,st]=p[4][v],url='https://www.comedie-francaise.fr/2026-2027/'+p[3],deb=new Date(d+'T'+h+':00+01:00'),fin=new Date(+deb+9e6),u=x=>x.toISOString().replace(/[-:]|\.\d+/g,''),t='Comédie-Française : '+p[0],lieu=p[2]+', '+ADR[p[2]],note='Places à prendre. '+url;
+  soir={t,lieu,note,a:u(deb),b:u(fin),d};
+  $('bil').textContent=p[0]+', '+loc(d)+' à '+hh(h)+'. '+p[2]+'. '+(st==='M'?'Il ne reste que des places de dernière minute. ':st==='L'?'Ce sont les dernières places. ':'')+'Envoie ton choix à Augustin, il s’occupe des billets.';
+  msg='Oui, je veux t’épouser. Et je veux voir « '+p[0]+' » à la Comédie-Française, '+loc(d)+' à '+hh(h)+' ('+p[2]+'). Tu réserves ? '+url;
+  $('lien').href=url;$('gag').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:t,dates:soir.a+'/'+soir.b,ctz:'Europe/Paris',location:lieu,details:note});
+  $('cop').textContent='';$('f').hidden=true;$('ok').hidden=false;$('s5').scrollTop=0;bisous($('amour'),'41%','23%','s5')};
+$('ics').onclick=()=>{const q=x=>x.replace(/([,;\\])/g,'\\$1'),x=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Steak en bille//FR','BEGIN:VEVENT','UID:'+soir.a+'@steak-en-bille','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+soir.a,'DTEND:'+soir.b,'SUMMARY:'+q(soir.t),'LOCATION:'+q(soir.lieu),'DESCRIPTION:'+q(soir.note),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+q(soir.t),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([x],{type:'text/calendar'}));l.download='soiree-comedie-francaise.ics';document.body.append(l);l.click();l.remove();$('cop').textContent='Ouvre le fichier téléchargé pour l’ajouter à ton agenda.'};
 $('env').onclick=async()=>{if(navigator.share){try{await navigator.share({text:msg});$('cop').textContent='C’est parti.';return}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(msg);$('cop').textContent='Message copié. Colle-le dans ta conversation avec Augustin.'}catch(e){$('cop').textContent=msg}};
-$('mod').onclick=()=>{$('ok').hidden=true;$('f').hidden=false};
-$('re').onclick=()=>{k=0;$('mot').textContent='';non.classList.remove('f');non.style.left=non.style.top='';$('s5').hidden=true;$('s1').hidden=false};
+$('mod').onclick=()=>{clearInterval(bt);$('ok').hidden=true;$('f').hidden=false};
+$('re').onclick=()=>{clearInterval(bt);k=0;$('mot').textContent='';non.classList.remove('f');non.style.left=non.style.top='';$('s5').hidden=true;$('s1').hidden=false};
 </script></body></html>
