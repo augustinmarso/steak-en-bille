@@ -85,7 +85,7 @@ function tourne(t){
   x2.strokeStyle='#1c3496';x2.lineWidth=3;x2.beginPath();x2.moveTo(0,sol);x2.lineTo(W,sol);x2.stroke();
   for(const o of J.o){const h=o.g*1.27,b=Math.abs(Math.sin(J.t*7+o.p))*5;if(iF.complete&&iF.naturalWidth){x2.save();x2.translate(o.x,sol-h/2+3-b);x2.rotate(Math.sin(J.t*7+o.p)*.1);x2.drawImage(iF,-o.g/2,-h/2,o.g,h);x2.restore()}}
   if(J.fin&&iP.naturalWidth){const e=1-Math.pow(1-Math.min(1,J.fin/.9),3),w=Math.min(W*.74,430),h=w*iP.naturalHeight/iP.naturalWidth,x=W-(w+4)*e;x2.drawImage(iP,x,sol-h+h*.06,w,h);
-    for(let i=0;i<9;i++){const q=((J.fin*.55+i/9)%1),a=Math.min(1,J.fin)*(1-q);x2.save();x2.globalAlpha=a;x2.translate(x+w*.38+Math.sin(i*2.4+q*4)*w*.17,sol-h*.72-q*170);x2.scale(.5+q*.6,.5+q*.6);x2.translate(-20,-18);x2.fillStyle='#ce422c';x2.fill(coeur);x2.restore()}
+    for(let i=0;i<9;i++){const q=((J.fin*.55+i/9)%1),a=Math.min(1,J.fin)*(1-q);x2.save();x2.globalAlpha=a;x2.translate(x+w*.62+Math.sin(i*2.4+q*4)*w*.17,sol-h*.72-q*170);x2.scale(.5+q*.6,.5+q*.6);x2.translate(-20,-18);x2.fillStyle='#ce422c';x2.fill(coeur);x2.restore()}
     $('cons').textContent='Augustin t’attendait.';$('cons').style.opacity=1}
   if(!(J.inv&&Math.floor(J.t*12)%2))coureur(px,sol-J.y,J.fin>.8?0:J.t,J.y>0);
   $('alt').textContent=Math.round(J.m)+' / '+BUT+' m';
@@ -112,7 +112,7 @@ $('f').onsubmit=e=>{e.preventDefault();const p=PI[$('pi').value],v=$('da').value
   $('bil').textContent=p[0]+', '+loc(d)+' à '+hh(h)+'. '+p[2]+'. '+(ri?'Rendez-vous à '+rdv+' au Petit Bureau, rue de Richelieu : on fait la queue pour les places '+prix+', en vente 1 h avant.':(st==='L'?'Ce sont les dernières places. ':'')+'Envoie ton choix à Augustin, il s’occupe des billets.');
   msg='Oui, je veux t’épouser. Et je veux voir « '+p[0]+' » à la Comédie-Française, '+loc(d)+' à '+hh(h)+' ('+p[2]+'). '+(ri?'On se retrouve à '+rdv+' au Petit Bureau, rue de Richelieu. ':'Tu réserves ? ')+url;
   $('lien').href=url;$('gag').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:t,dates:soir.a+'/'+soir.b,ctz:'Europe/Paris',location:lieu,details:note});
-  $('cop').textContent='';$('f').hidden=true;$('ok').hidden=false;$('s5').scrollTop=0;bisous($('amour'),'41%','23%','s5')};
+  $('cop').textContent='';$('f').hidden=true;$('ok').hidden=false;$('s5').scrollTop=0;bisous($('amour'),'59%','23%','s5')};
 $('ics').onclick=()=>{const q=x=>x.replace(/([,;\\])/g,'\\$1'),x=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Steak en bille//FR','BEGIN:VEVENT','UID:'+soir.a+'@steak-en-bille','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+soir.a,'DTEND:'+soir.b,'SUMMARY:'+q(soir.t),'LOCATION:'+q(soir.lieu),'DESCRIPTION:'+q(soir.note),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+q(soir.t),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([x],{type:'text/calendar'}));l.download='soiree-comedie-francaise.ics';document.body.append(l);l.click();l.remove();$('cop').textContent='Ouvre le fichier téléchargé pour l’ajouter à ton agenda.'};
 $('env').onclick=async()=>{if(navigator.share){try{await navigator.share({text:msg});$('cop').textContent='C’est parti.';return}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(msg);$('cop').textContent='Message copié. Colle-le dans ta conversation avec Augustin.'}catch(e){$('cop').textContent=msg}};
