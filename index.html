@@ -1,0 +1,62 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Steak en bille : le jeu</title>
+<style>
+@font-face{font-family:Bic;src:url(bic.woff2)}@font-face{font-family:Rk;src:url(rk.woff2)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:#f7f0e2;color:#543016;font:700 18px/1.4 Rk,Georgia,serif;border:solid #ce422c;border-width:14px 0;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+section{position:absolute;inset:14px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+h1{font:400 clamp(44px,13vw,92px)/.95 Bic,cursive;color:#1c3496;margin:0;transform:rotate(-3deg);text-wrap:balance;max-width:11em}
+p{margin:22px 0 0;max-width:26em}small{letter-spacing:.14em;color:#b0341f;font-size:15px;margin-bottom:26px}
+.b{height:150px;display:flex;gap:18px;align-items:center;justify-content:center;width:100%}
+button,a.btn{font:700 23px Rk,Georgia,serif;border:0;border-radius:99px;padding:15px 32px;cursor:pointer;background:#ce422c;color:#fffaf0;text-decoration:none;display:inline-block}
+#non{background:#fffdf7;color:#1c3496;box-shadow:inset 0 0 0 3px #1c3496;touch-action:none;z-index:5}
+#non.f{position:fixed;transition:left .16s ease-out,top .16s ease-out}
+:focus-visible{outline:3px solid #1c3496;outline-offset:3px}
+#mot{min-height:1.5em;margin:0}
+#zone{position:absolute;inset:0;overflow:hidden}
+.l{position:absolute;width:62px;height:52px;padding:0;background:none;touch-action:none}
+.l::before{content:"";position:absolute;inset:6px 8px;border-radius:50%;background:radial-gradient(ellipse at 35% 30%,#cdd68a 0 14%,#98a250 34%,#7c8642);box-shadow:inset 0 0 0 2px #4d5526}
+#haut{position:relative;pointer-events:none}#s2{justify-content:flex-start}
+#steak{position:absolute;bottom:26px;left:50%;width:220px;height:92px;margin-left:-110px;border-radius:50%/58%;background:#8a4a2b;box-shadow:inset 0 0 0 5px #5d2d18;transform:scale(0);transition:transform .25s;pointer-events:none}
+#steak::after{content:"";position:absolute;inset:22px 34px;background:repeating-linear-gradient(115deg,#5d2d18 0 7px,transparent 7px 30px);border-radius:50%}
+.a{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}.a .x{background:#1c3496}
+@media(prefers-reduced-motion:reduce){#non.f,#steak{transition:none}}
+</style></head><body>
+<section id="s1"><small>ÉTAPE 1 SUR 3</small><h1>Veux-tu épouser Augustin Marsollier ?</h1>
+<div class="b"><button id="oui">Oui</button><button id="non">Non</button></div><p id="mot" aria-live="polite"></p></section>
+<section id="s2" hidden><div id="zone"></div><div id="haut"><small>ÉTAPE 2 SUR 3</small><h1 style="font-size:clamp(38px,10vw,64px)">Prépare le repas de noces</h1><p>Attrape 12 lentilles pour former le steak : <span id="n">0</span>/12</p></div><div id="steak"></div></section>
+<section id="s3" hidden><small>ÉTAPE 3 SUR 3</small><h1>Félicitations, c’est officiel !</h1><p>Augustin Marsollier est végan de toi. Le steak est prêt, zéro vache au menu.</p><p id="r"></p>
+<div class="a"><a class="btn" href="https://www.futura-sciences.com/sante/recettes/cuisine-burger-steak-lentilles-9/">La recette du steak</a><button class="x" id="re">Rejouer</button></div></section>
+<script>
+const $=i=>document.getElementById(i),non=$('non'),oui=$('oui');let k=0,last=0,tm;
+const M=['Raté.','Presque.','Il est timide.','Essaie l’autre, il ne bouge pas.','Même les lentilles y croient.','Il court plus vite que toi.','Le traiteur est déjà payé.','Un indice : trois lettres, commence par O.'];
+function fuir(x,y){
+  const t=performance.now();if(t-last<90)return;last=t;
+  const r=non.getBoundingClientRect(),o=oui.getBoundingClientRect(),W=innerWidth,H=innerHeight;
+  if(!non.classList.contains('f')){non.style.left=r.left+'px';non.style.top=r.top+'px';non.classList.add('f');non.offsetWidth}
+  let best,bs=-1;
+  for(let i=0;i<40;i++){
+    const a=12+Math.random()*(W-r.width-24),b=26+Math.random()*(H-r.height-52),cx=a+r.width/2,cy=b+r.height/2;
+    if(a<o.right+10&&a+r.width>o.left-10&&b<o.bottom+10&&b+r.height>o.top-10)continue;
+    const s=Math.min(Math.hypot(cx-x,cy-y),260)+Math.random()*60;if(s>bs){bs=s;best=[a,b]}
+  }
+  if(best){non.style.left=best[0]+'px';non.style.top=best[1]+'px'}
+  $('mot').textContent=M[k++%M.length];
+}
+addEventListener('pointermove',e=>{if($('s1').hidden)return;const r=non.getBoundingClientRect(),dx=Math.max(r.left-e.clientX,0,e.clientX-r.right),dy=Math.max(r.top-e.clientY,0,e.clientY-r.bottom);if(Math.hypot(dx,dy)<45)fuir(e.clientX,e.clientY)});
+non.addEventListener('pointerdown',e=>{e.preventDefault();fuir(e.clientX,e.clientY)});
+non.addEventListener('click',e=>{e.preventDefault();if(e.detail)return;last=0;const r=non.getBoundingClientRect();fuir(r.left,r.top)});
+addEventListener('resize',()=>{non.classList.remove('f');non.style.left=non.style.top=''});
+let n,L=[],raf,pv;
+oui.onclick=()=>{$('s1').hidden=true;$('s2').hidden=false;n=0;$('n').textContent=0;$('steak').style.transform='scale(0)';pv=0;L=[];raf=requestAnimationFrame(tour)};
+let der=0;
+function tour(t){
+  const z=$('zone'),W=z.clientWidth,H=z.clientHeight,dt=Math.min((t-der)/1000||0,.05);der=t;
+  if(t>pv&&L.length<7){pv=t+480;const b=document.createElement('button');b.className='l';b.setAttribute('aria-label','Lentille');const l={b,x:8+Math.random()*(W-78),y:-50,v:110+Math.random()*90,w:Math.random()*6};
+    b.onclick=b.onpointerdown=()=>{if(l.ok)return;l.ok=1;b.remove();L=L.filter(o=>o!==l);n++;$('n').textContent=n;$('steak').style.transform='scale('+(.25+n/16)+')';if(n>=12){cancelAnimationFrame(raf);raf=0;L.forEach(o=>o.b.remove());setTimeout(()=>{$('s2').hidden=true;$('s3').hidden=false;$('r').textContent=k?'Le bouton « Non » s’est enfui '+k+' fois.':'Et sans hésiter, en plus.'},450)}};
+    z.append(b);L.push(l)}
+  for(const l of [...L]){l.y+=l.v*dt;l.b.style.transform=`translate(${l.x+Math.sin(l.y/50+l.w)*10}px,${l.y}px)`;if(l.y>H){l.b.remove();L=L.filter(o=>o!==l)}}
+  if(n<12)raf=requestAnimationFrame(tour);
+}
+$('re').onclick=()=>{k=0;$('mot').textContent='';non.classList.remove('f');non.style.left=non.style.top='';$('s3').hidden=true;$('s1').hidden=false};
+</script></body></html>
