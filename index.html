@@ -31,7 +31,7 @@ select,input{width:100%;height:52px;font:700 17px Rk,serif;color:#543016;backgro
 </style></head><body>
 <section id="s1"><small>ÉTAPE 1 SUR 4</small><h1>Veux-tu m’épouser, Arthur Mezaluna ?</h1>
 <div class="b"><button id="oui">Oui</button><button id="non">Non</button></div><p id="mot" aria-live="polite"></p></section>
-<section id="s2" class="g" hidden><canvas id="c" tabindex="0" aria-label="Jeu : touche l’écran ou appuie sur espace pour sauter"></canvas><div class="hud"><small>ÉTAPE 2 SUR 4</small><h1 style="font-size:clamp(34px,9vw,56px)">Saute les obstacles</h1><p id="cons">Touche l’écran pour sauter.<br>Évite les têtes.</p><b id="alt">0 / 250 m</b></div></section>
+<section id="s2" class="g" hidden><canvas id="c" tabindex="0" aria-label="Jeu : touche l’écran ou appuie sur espace pour sauter"></canvas><div class="hud"><small>ÉTAPE 2 SUR 4</small><h1 style="font-size:clamp(34px,9vw,56px)">Saute les obstacles</h1><p id="cons">Touche l’écran pour sauter.<br>Une tête touchée, et tu repars de zéro.</p><b id="alt">0 / 250 m</b></div></section>
 <section id="s4" hidden><small>ÉTAPE 3 SUR 4</small><h1>Félicitations, c’est officiel !</h1><p>Augustin Marsollier est végan de toi.</p><p id="r"></p>
 <div class="a"><button id="go5">Choisir notre soirée</button></div><div id="duo" aria-hidden="true"><div class="p g"><svg viewBox="0 0 120 130"><g stroke="#1c3496" stroke-width="4" stroke-linecap="round"><path d="M46 92V124H36M72 92V124H82" fill="none"/><path d="M34 30Q60 16 86 30L92 96H28Z" fill="#fffdf7"/><path d="M34 40H86M32 53H88M31 66H89M30 79H90" /><path d="M86 38Q108 48 112 34" fill="none"/></g></svg><img src="augustin.webp" alt=""></div><div class="p d"><svg viewBox="0 0 120 130"><g stroke="#1c3496" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M46 92V124H36M72 92V124H82" fill="none"/><path d="M34 30Q60 16 86 30L92 96H28Z" fill="#fffdf7"/><path d="M34 38Q12 48 8 34M60 40V94" fill="none"/><path d="M42 24Q60 38 78 24L80 34Q60 46 40 34Z" fill="#ce422c"/></g><g fill="#ce422c"><circle cx="70" cy="56" r="3.5"/><circle cx="70" cy="70" r="3.5"/><circle cx="70" cy="84" r="3.5"/></g></svg><img src="arthur.webp" alt=""></div></div></section>
 <section id="s5" hidden><small>ÉTAPE 4 SUR 4</small><h1 style="font-size:clamp(38px,10.5vw,68px)">Je t’invite à la Comédie-Française</h1>
@@ -61,8 +61,8 @@ oui.onclick=()=>{$('s1').hidden=true;courir()};
 // etape 2 : la course
 const cv=$('c'),x2=cv.getContext('2d'),BUT=250,img=n=>{const i=new Image();i.src=n;return i},iA=img('arthur.webp'),iF=img('tete.webp'),iP=img('perso.webp');
 let J,tenu=0;const coeur=new Path2D('M20 35C-6 17 3-1 13 1Q18 2 20 8Q22 2 27 1C37-1 46 17 20 35Z');
-function courir(){$('s2').hidden=false;$('cons').innerHTML='Touche l’écran pour sauter.<br>Évite les têtes.';$('cons').style.opacity=1;J={m:0,t:0,y:0,v:0,o:[],pv:1.8,inv:0,ch:0,der:0,fin:0,dx:0};tenu=0;cv.focus({preventScroll:true});requestAnimationFrame(tourne)}
-function saute(){tenu=1;if(J&&J.y<=0&&!J.fin){J.v=900;J.y=.1}}
+function courir(){$('s2').hidden=false;$('cons').innerHTML='Touche l’écran pour sauter.<br>Une tête touchée, et tu repars de zéro.';$('cons').style.opacity=1;J={m:0,t:0,y:0,v:0,o:[],pv:1.8,inv:0,ch:0,der:0,fin:0,dx:0};tenu=0;cv.focus({preventScroll:true});requestAnimationFrame(tourne)}
+function saute(){tenu=1;if(J&&!(J.gel>0)&&J.y<=0&&!J.fin){J.v=900;J.y=.1}}
 const lache=()=>{tenu=0;if(J&&J.v>430)J.v=430};
 cv.addEventListener('pointerdown',e=>{e.preventDefault();saute()});addEventListener('pointerup',lache);addEventListener('pointercancel',lache);
 addEventListener('keydown',e=>{if($('s2').hidden||!['Space','ArrowUp'].includes(e.code))return;e.preventDefault();if(!e.repeat)saute()});addEventListener('keyup',e=>{if(['Space','ArrowUp'].includes(e.code))lache()});
@@ -73,13 +73,13 @@ function coureur(x,sol,t,air){
   if(iA.complete&&iA.naturalWidth){x2.rotate(air?-.08:p*.03);x2.drawImage(iA,-34,-121,68,78)}x2.restore()}
 function tourne(t){
   const D=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==Math.round(W*D)||cv.height!==Math.round(H*D)){cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
-  const dt=Math.min((t-J.der)/1000||0,.04);J.der=t;J.t+=dt;J.inv=Math.max(0,J.inv-dt);
+  const dt=Math.min((t-J.der)/1000||0,.04);J.der=t;if(J.gel>0){J.gel-=dt;if(J.gel<=0){J.m=0;J.o=[];J.y=J.v=0;J.pv=1.3;J.t=2;tenu=0}requestAnimationFrame(tourne);return}J.t+=dt;J.inv=Math.max(0,J.inv-dt);
   const vit=(230+J.m*.36)*(J.fin?Math.max(0,1-J.fin/.8):1),sol=Math.min(H*.76,H-70),px=Math.max(56,W*.2)-(J.fin?Math.min(1,J.fin)*12:0);
   J.dx+=vit*dt;if(J.t>3.5)$('cons').style.opacity=0;
   if(J.m<BUT)J.m=Math.min(BUT,J.m+vit*dt/18);else J.fin+=dt;
   if(J.y>0||J.v>0){J.v-=2650*dt;J.y+=J.v*dt;if(J.y<=0){J.y=0;J.v=0}}
   J.pv-=dt;if(J.pv<=0&&J.m<BUT-28){const g=46+Math.random()*16;J.o.push({x:W+50,g,p:Math.random()*6});J.pv=1.15+Math.random()*.95}
-  for(const o of J.o){o.x-=vit*dt;if(!J.inv&&!J.fin&&Math.abs(o.x-px)<o.g*.36+20&&J.y<o.g*1.27*.78){J.inv=1.5;J.ch++;J.m=Math.max(0,J.m-35)}}
+  for(const o of J.o){o.x-=vit*dt;if(!J.inv&&!J.fin&&Math.abs(o.x-px)<o.g*.36+20&&J.y<o.g*1.27*.78){J.gel=.8;J.ch++;$('cons').textContent='Touché ! On recommence au début.';$('cons').style.opacity=1}}
   J.o=J.o.filter(o=>o.x>-60);
   x2.setTransform(D,0,0,D,0,0);x2.clearRect(0,0,W,H);x2.lineCap='round';
   x2.strokeStyle='#cdbf9f';x2.lineWidth=2.5;for(let i=0;i<4;i++){const L=W+140,x=(((i*190-J.dx*.18)%L)+L)%L-70,y=sol-190-(i%3)*48;x2.beginPath();x2.arc(x,y,13,Math.PI,0);x2.arc(x+24,y,17,Math.PI*1.1,0);x2.arc(x+48,y,11,Math.PI*1.1,0);x2.stroke()}
@@ -91,7 +91,7 @@ function tourne(t){
     $('cons').textContent='Augustin t’attendait.';$('cons').style.opacity=1}
   if(!(J.inv&&Math.floor(J.t*12)%2))coureur(px,sol-J.y,J.fin>.8?0:J.t,J.y>0);
   $('alt').textContent=Math.round(J.m)+' / '+BUT+' m';
-  if(J.fin>3.6){const n=J.ch;$('s2').hidden=true;$('s4').hidden=false;chute();$('r').textContent=(k?'Le « Non » s’est enfui '+k+' fois. ':'Dit sans hésiter. ')+(n?n+(n>1?' chocs en route.':' choc en route.'):'Pas un seul choc en route.')}
+  if(J.fin>3.6){const n=J.ch;$('s2').hidden=true;$('s4').hidden=false;chute();$('r').textContent=(k?'Le « Non » s’est enfui '+k+' fois. ':'Dit sans hésiter. ')+(n?'Course réussie au '+(n+1)+'e essai.':'Course réussie du premier coup.')}
   else requestAnimationFrame(tourne)
 }
 let ct;function chute(){const z=$('duo');z.classList.remove('go');z.offsetWidth;z.classList.add('go');clearTimeout(ct);ct=setTimeout(()=>bisous($('duo'),'50%','41%','s4'),2300)}
