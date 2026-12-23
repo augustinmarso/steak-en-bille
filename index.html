@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Steak en bille : le jeu</title><meta name="claude:search" content="Mini-jeu humoristique en cinq étapes : une demande en mariage dont le bouton Non s’enfuit, une course à obstacles façon dinosaure, une ascension en esquivant des steaks, une chute et un bisou, puis le choix d’une soirée au théâtre. Fond crème, écriture au stylo bleu, boutons rouges.">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Steak en bille : le jeu</title><meta name="claude:search" content="Mini-jeu humoristique en quatre étapes : une demande en mariage dont le bouton Non s’enfuit, une course à obstacles façon dinosaure, une chute et un bisou, puis le choix d’une soirée au théâtre. Fond crème, écriture au stylo bleu, boutons rouges.">
 <style>
 @font-face{font-family:Bic;src:url(bic.woff2)}@font-face{font-family:Rk;src:url(rk.woff2)}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -14,8 +14,7 @@ button,a.btn{font:700 23px Rk,Georgia,serif;border:0;border-radius:99px;padding:
 :focus-visible{outline:3px solid #1c3496;outline-offset:3px}
 #mot{min-height:1.5em;margin:0}
 .g{padding:0;justify-content:flex-start}.g canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:0}
-.hud{position:relative;pointer-events:none;padding:20px;width:100%;display:flex;flex-direction:column;align-items:center}#cons,#cons2{margin:14px 0 0;transition:opacity .5s}
-#jauge{position:fixed;right:12px;top:22%;height:56%;width:10px;border-radius:9px;background:#e6d9bd;overflow:hidden}#ji{position:absolute;bottom:0;left:0;width:100%;height:0;background:#1c3496}#alt2{position:fixed;right:10px;top:calc(78% + 6px);font-size:15px;color:#1c3496}
+.hud{position:relative;pointer-events:none;padding:20px;width:100%;display:flex;flex-direction:column;align-items:center}#cons{margin:14px 0 0;transition:opacity .5s}
 #alt{font-size:20px;color:#1c3496;margin-top:10px}
 .a{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}.a .x{background:#1c3496}
 #s4{justify-content:flex-start;padding-top:5vh}#s4 .a{z-index:3;position:relative}#s4 small,#s5 small{margin-bottom:16px}#s4 p{margin-top:12px}#s4 .a{margin-top:18px}
@@ -30,13 +29,12 @@ select,input{width:100%;height:52px;font:700 17px Rk,serif;color:#543016;backgro
 #inf{margin:8px 0 0;font-size:15px}#err{margin:8px 0;min-height:1.4em;font-size:15px;color:#b0341f}#f button{width:100%}.v{background:#fffdf7!important;color:#1c3496!important;box-shadow:inset 0 0 0 3px #1c3496;font-size:18px;padding:13px 22px}#ag{color:#1c3496;margin-top:22px}#ok{padding-bottom:24px}.t{background:none!important;color:#1c3496;text-decoration:underline;font-size:17px;padding:8px 12px}#cop{min-height:1.4em;margin-top:12px;font-size:15px}
 @media(prefers-reduced-motion:reduce){#non.f{transition:none}.go .p{animation-duration:.01s!important;animation-delay:0s!important}}
 </style></head><body>
-<section id="s1"><small>ÉTAPE 1 SUR 5</small><h1>Veux-tu m’épouser, Arthur Mezaluna ?</h1>
+<section id="s1"><small>ÉTAPE 1 SUR 4</small><h1>Veux-tu m’épouser, Arthur Mezaluna ?</h1>
 <div class="b"><button id="oui">Oui</button><button id="non">Non</button></div><p id="mot" aria-live="polite"></p></section>
-<section id="s2" class="g" hidden><canvas id="c" tabindex="0" aria-label="Jeu : touche l’écran ou appuie sur espace pour sauter"></canvas><div class="hud"><small>ÉTAPE 2 SUR 5</small><h1 style="font-size:clamp(34px,9vw,56px)">Saute les obstacles</h1><p id="cons">Touche l’écran pour sauter.<br>Évite les têtes.</p><b id="alt">0 / 250 m</b></div></section>
-<section id="s3" class="g" hidden><canvas id="c2" tabindex="0" aria-label="Jeu : glisse à gauche et à droite pour esquiver"></canvas><div class="hud"><small>ÉTAPE 3 SUR 5</small><h1 style="font-size:clamp(34px,9vw,56px)">Grimpe jusqu’à l’autel</h1><p id="cons2">Glisse ton doigt à gauche et à droite.<br>Esquive les steaks et les « Non ».</p><div id="jauge"><i id="ji"></i></div><b id="alt2">0 m</b></div></section>
-<section id="s4" hidden><small>ÉTAPE 4 SUR 5</small><h1>Félicitations, c’est officiel !</h1><p>Augustin Marsollier est végan de toi.</p><p id="r"></p>
+<section id="s2" class="g" hidden><canvas id="c" tabindex="0" aria-label="Jeu : touche l’écran ou appuie sur espace pour sauter"></canvas><div class="hud"><small>ÉTAPE 2 SUR 4</small><h1 style="font-size:clamp(34px,9vw,56px)">Saute les obstacles</h1><p id="cons">Touche l’écran pour sauter.<br>Évite les têtes.</p><b id="alt">0 / 250 m</b></div></section>
+<section id="s4" hidden><small>ÉTAPE 3 SUR 4</small><h1>Félicitations, c’est officiel !</h1><p>Augustin Marsollier est végan de toi.</p><p id="r"></p>
 <div class="a"><button id="go5">Choisir notre soirée</button></div><div id="duo" aria-hidden="true"><div class="p g"><svg viewBox="0 0 120 130"><g stroke="#1c3496" stroke-width="4" stroke-linecap="round"><path d="M46 92V124H36M72 92V124H82" fill="none"/><path d="M34 30Q60 16 86 30L92 96H28Z" fill="#fffdf7"/><path d="M34 40H86M32 53H88M31 66H89M30 79H90" /><path d="M86 38Q108 48 112 34" fill="none"/></g></svg><img src="augustin.webp" alt=""></div><div class="p d"><svg viewBox="0 0 120 130"><g stroke="#1c3496" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M46 92V124H36M72 92V124H82" fill="none"/><path d="M34 30Q60 16 86 30L92 96H28Z" fill="#fffdf7"/><path d="M34 38Q12 48 8 34M60 40V94" fill="none"/><path d="M42 24Q60 38 78 24L80 34Q60 46 40 34Z" fill="#ce422c"/></g><g fill="#ce422c"><circle cx="70" cy="56" r="3.5"/><circle cx="70" cy="70" r="3.5"/><circle cx="70" cy="84" r="3.5"/></g></svg><img src="arthur.webp" alt=""></div></div></section>
-<section id="s5" hidden><small>ÉTAPE 5 SUR 5</small><h1 style="font-size:clamp(38px,10.5vw,68px)">Je t’invite à la Comédie-Française</h1>
+<section id="s5" hidden><small>ÉTAPE 4 SUR 4</small><h1 style="font-size:clamp(38px,10.5vw,68px)">Je t’invite à la Comédie-Française</h1>
 <form id="f"><label for="pi">Ta pièce</label><select id="pi"></select><p id="inf"></p><label for="da">Ta date</label><select id="da"></select><p id="err" role="alert"></p><button>Je choisis ça</button></form>
 <div id="ok" hidden><div id="amour" aria-hidden="true"><img src="perso.webp" alt=""></div><p id="bil"></p><div class="a"><button id="env">Envoyer à Augustin</button><a class="btn x" id="lien" target="_blank" rel="noopener">Voir les places</a></div><p id="ag">Ajouter à mon agenda</p><div class="a" style="margin-top:8px"><a class="btn v" id="gag" target="_blank" rel="noopener">Google Agenda</a><button class="v" id="ics">iPhone et autres</button></div><p id="cop" role="status"></p><div class="a"><button class="t" id="mod">Changer</button><button class="t" id="re">Rejouer</button></div></div></section>
 <script>
@@ -59,7 +57,7 @@ addEventListener('pointermove',e=>{if($('s1').hidden)return;const r=non.getBound
 non.addEventListener('pointerdown',e=>{e.preventDefault();fuir(e.clientX,e.clientY)});
 non.addEventListener('click',e=>{e.preventDefault();if(e.detail)return;last=0;const r=non.getBoundingClientRect();fuir(r.left,r.top)});
 addEventListener('resize',()=>{non.classList.remove('f');non.style.left=non.style.top=''});
-let chocs=0;oui.onclick=()=>{$('s1').hidden=true;chocs=0;courir()};
+oui.onclick=()=>{$('s1').hidden=true;courir()};
 // etape 2 : la course
 const cv=$('c'),x2=cv.getContext('2d'),BUT=250,img=n=>{const i=new Image();i.src=n;return i},iA=img('arthur.webp'),iF=img('tete.webp'),iP=img('perso.webp');
 let J,tenu=0;const coeur=new Path2D('M20 35C-6 17 3-1 13 1Q18 2 20 8Q22 2 27 1C37-1 46 17 20 35Z');
@@ -93,57 +91,8 @@ function tourne(t){
     $('cons').textContent='Augustin t’attendait.';$('cons').style.opacity=1}
   if(!(J.inv&&Math.floor(J.t*12)%2))coureur(px,sol-J.y,J.fin>.8?0:J.t,J.y>0);
   $('alt').textContent=Math.round(J.m)+' / '+BUT+' m';
-  if(J.fin>3.6){$('s2').hidden=true;chocs=J.ch;grimper()}
+  if(J.fin>3.6){const n=J.ch;$('s2').hidden=true;$('s4').hidden=false;chute();$('r').textContent=(k?'Le « Non » s’est enfui '+k+' fois. ':'Dit sans hésiter. ')+(n?n+(n>1?' chocs en route.':' choc en route.'):'Pas un seul choc en route.')}
   else requestAnimationFrame(tourne)
-}
-let grimper;{
-// etape 3 : l'ascension
-const cv=$('c2'),x2=cv.getContext('2d'),tete=iA;
-let J,rg,touches={};
-function rr(x,y,w,h,q){x2.beginPath();x2.moveTo(x+q,y);x2.arcTo(x+w,y,x+w,y+h,q);x2.arcTo(x+w,y+h,x,y+h,q);x2.arcTo(x,y+h,x,y,q);x2.arcTo(x,y,x+w,y,q);x2.closePath()}
-grimper=function(){
-  $('s3').hidden=false;$('cons2').style.opacity=1;
-  J={alt:0,t:0,x:.5,cx:.5,o:[],pv:1.6,inv:0,ch:0,der:0,fin:0};cv.focus({preventScroll:true});rg=requestAnimationFrame(monte)
-}
-const vise=e=>{if(!J)return;const q=cv.getBoundingClientRect();J.cx=(e.clientX-q.left)/q.width};
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);vise(e)});cv.addEventListener('pointermove',vise);
-addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')&&!$('s3').hidden){touches[e.key]=1;e.preventDefault()}});addEventListener('keyup',e=>delete touches[e.key]);
-function monte(t){
-  const D=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==Math.round(W*D)||cv.height!==Math.round(H*D)){cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
-  const dt=Math.min((t-J.der)/1000||0,.05);J.der=t;J.t+=dt;J.inv=Math.max(0,J.inv-dt);
-  if(touches.ArrowLeft)J.cx-=1.1*dt;if(touches.ArrowRight)J.cx+=1.1*dt;
-  const tw=Math.min(84,W*.21),th=tw*1.27,mg=tw/2/W+.01;J.cx=Math.max(mg,Math.min(1-mg,J.cx));J.x+=(J.cx-J.x)*Math.min(1,dt*13);
-  if(J.t>2.5)$('cons2').style.opacity=0;
-  if(J.alt<100)J.alt=Math.min(100,J.alt+4.6*dt);else J.fin+=dt;
-  const px=J.x*W,base=H*.72,cible=H*.30,py=J.fin?base+(cible-base)*Math.min(1,J.fin/.9):base+Math.sin(J.t*5)*4;
-  J.pv-=dt;
-  if(J.pv<=0&&J.alt<92){J.pv=.86-J.alt*.0036;const non=Math.random()<.45,w=non?82:66,h=non?40:46;let ox=Math.random()<.4?px-w/2:Math.random()*(W-w);
-    J.o.push({non,w,h,x:Math.max(0,Math.min(W-w,ox)),y:-60,v:H*(.30+J.alt*.0016)+Math.random()*50,d:non?(Math.random()-.5)*90:0,a:Math.random()*6,s:non?0:(Math.random()-.5)*3})}
-  for(const o of J.o){o.y+=o.v*dt;o.x+=o.d*dt;if(o.x<0||o.x>W-o.w)o.d*=-1;o.a+=o.s*dt;
-    if(!J.inv&&!J.fin&&Math.abs(o.x+o.w/2-px)<o.w*.40+tw*.33&&Math.abs(o.y+o.h/2-py)<o.h*.38+th*.36){J.inv=1.3;J.ch++;J.alt=Math.max(0,J.alt-6);o.y=H+99}}
-  J.o=J.o.filter(o=>o.y<H+60);
-  x2.setTransform(D,0,0,D,0,0);x2.clearRect(0,0,W,H);
-  // nuages au stylo
-  x2.strokeStyle='#cdbf9f';x2.lineWidth=2.5;x2.lineCap='round';
-  for(let i=0;i<7;i++){const y=((i*173+J.alt*26)%(H+80))-40,x=(i*97+40)%W;x2.beginPath();x2.arc(x,y,13,Math.PI,0);x2.arc(x+24,y,17,Math.PI*1.1,0);x2.arc(x+48,y,11,Math.PI*1.1,0);x2.stroke()}
-  // tas de lentilles du depart
-  const sol=H*.86+J.alt*26;if(sol<H+40)for(let i=0;i<W/15+2;i++)for(let j=0;j<8;j++){x2.fillStyle=(i*7+j*5)%3?'#8f9a4c':'#76823d';x2.strokeStyle='#4d5526';x2.lineWidth=1;x2.beginPath();x2.ellipse(i*17+(j%2)*8,sol+j*13+Math.sin(i)*5,12,9,0,0,7);x2.fill();x2.stroke()}
-  // l'autel, au sommet
-  if(J.alt>86){const ay=cible+th*.62-(100-J.alt)*H*.075;x2.fillStyle='#dea03c';x2.strokeStyle='#1c3496';x2.lineWidth=5;x2.beginPath();x2.arc(W/2,ay,Math.min(W*.42,210),Math.PI,0);x2.closePath();x2.fill();x2.stroke();
-    x2.fillStyle='#ce422c';x2.fillRect(0,ay,W,12)}
-  for(const o of J.o){x2.save();x2.translate(o.x+o.w/2,o.y+o.h/2);x2.rotate(o.a*(o.non?0:1));
-    if(o.non){rr(-o.w/2,-o.h/2,o.w,o.h,o.h/2);x2.fillStyle='#fffdf7';x2.fill();x2.strokeStyle='#1c3496';x2.lineWidth=3;x2.stroke();x2.fillStyle='#1c3496';x2.font='700 20px Rk,serif';x2.textAlign='center';x2.textBaseline='middle';x2.fillText('Non',0,1)}
-    else{x2.fillStyle='#c23a2c';x2.strokeStyle='#f3d9c4';x2.lineWidth=7;x2.beginPath();x2.ellipse(0,0,29,19,0,0,7);x2.fill();x2.stroke();x2.strokeStyle='#7d2218';x2.lineWidth=1.5;x2.beginPath();x2.ellipse(0,0,33,23,0,0,7);x2.stroke();x2.fillStyle='#fffaf0';x2.strokeStyle='#7d2218';x2.beginPath();x2.arc(-9,-3,6,0,7);x2.fill();x2.stroke()}
-    x2.restore()}
-  // la joueuse, sur sa lentille
-  if(!(J.inv&&Math.floor(J.t*12)%2)){x2.save();x2.translate(px,py);x2.rotate(Math.max(-.3,Math.min(.3,(J.cx-J.x)*2.2)));
-    x2.fillStyle='#98a250';x2.strokeStyle='#4d5526';x2.lineWidth=2;x2.beginPath();x2.ellipse(0,th*.5,tw*.52,tw*.2,0,0,7);x2.fill();x2.stroke();
-    if(tete.complete&&tete.naturalWidth)x2.drawImage(tete,-tw/2,-th/2,tw,th);x2.restore();
-    if(!J.fin){x2.strokeStyle='#1c3496';x2.lineWidth=2.5;for(const k of[-1,0,1]){x2.beginPath();x2.moveTo(px+k*16,py+th*.72+Math.abs(k)*-4);x2.lineTo(px+k*16,py+th*.72+14+(Math.sin(J.t*18+k)*5));x2.stroke()}}}
-  $('ji').style.height=J.alt+'%';$('alt2').textContent=Math.round(J.alt)+' m';
-  if(J.fin>1.5){const n=chocs+J.ch;$('s3').hidden=true;$('s4').hidden=false;chute();$('r').textContent=(k?'Le « Non » s’est enfui '+k+' fois. ':'Dit sans hésiter. ')+(n?n+(n>1?' chocs en route.':' choc en route.'):'Pas un seul choc en route.')}
-  else rg=requestAnimationFrame(monte)
-}
 }
 let ct;function chute(){const z=$('duo');z.classList.remove('go');z.offsetWidth;z.classList.add('go');clearTimeout(ct);ct=setTimeout(()=>bisous($('duo'),'50%','41%','s4'),2300)}
 const PI=[["Le Cid","Corneille","Salle Richelieu","le-cid",[["2027-01-16","20:30","M"],["2027-01-18","20:30","M"],["2027-01-20","20:30","M"],["2027-01-24","14:00","M"],["2027-01-25","20:30","M"],["2027-01-29","20:30","L"],["2027-01-31","20:30","M"],["2027-02-05","20:30","M"],["2027-02-07","20:30","M"],["2027-02-09","20:30","M"],["2027-02-13","14:00","M"],["2027-02-14","20:30","M"],["2027-02-18","20:30","M"],["2027-02-20","20:30","M"],["2027-02-24","20:30","M"],["2027-02-26","20:30","M"],["2027-02-28","20:30","M"]]],["L’Avare","Molière","Salle Richelieu","lavare",[["2027-01-02","14:00","M"],["2027-01-04","20:30","M"],["2027-01-09","14:00","M"],["2027-01-10","20:30","M"],["2027-01-19","20:30","L"],["2027-01-21","20:30","M"],["2027-01-23","14:00","M"],["2027-01-26","20:30","M"],["2027-01-31","14:00","M"],["2027-02-01","20:30","M"],["2027-02-06","14:00","M"],["2027-02-11","20:30","M"],["2027-02-13","20:30","M"],["2027-02-20","14:00","M"],["2027-02-22","20:30","M"],["2027-02-27","20:30","M"]]],["Les Fourberies de Scapin","Molière","Salle Richelieu","les-fourberies-de-scapin",[["2027-01-01","20:30","M"],["2027-01-03","20:30","M"],["2027-01-07","20:30","M"],["2027-01-10","14:00","M"],["2027-01-13","20:30","M"],["2027-01-17","20:30","M"]]],["Ruy Blas","Victor Hugo","Salle Richelieu","ruy-blas",[["2027-01-03","14:00","M"],["2027-01-08","20:30","M"],["2027-01-11","20:30","M"],["2027-01-17","14:00","M"],["2027-01-23","20:30","M"],["2027-01-27","20:30","M"]]],["L’École de danse","Goldoni","Salle Richelieu","lecole-de-danse",[["2027-01-01","14:00","M"],["2027-01-02","20:30","M"],["2027-01-05","20:30","M"],["2027-01-09","20:30","M"],["2027-01-12","20:30","M"],["2027-01-14","20:30","M"],["2027-01-16","14:00","M"],["2027-01-22","20:30","L"],["2027-01-24","20:30","M"],["2027-01-30","14:00","M"],["2027-02-03","20:30","M"],["2027-02-06","20:30","M"],["2027-02-08","20:30","M"],["2027-02-14","14:00","M"],["2027-02-19","20:30","M"],["2027-02-21","20:30","M"],["2027-02-23","20:30","M"],["2027-02-27","14:00","M"],["2027-02-28","14:00","M"]]],["Hécube, pas Hécube","Tiago Rodrigues","Salle Richelieu","hecube-pas-hecube",[["2027-01-28","20:30","M"],["2027-01-30","20:30","M"],["2027-02-02","20:30","M"],["2027-02-04","20:30","M"],["2027-02-07","14:00","M"],["2027-02-10","20:30","M"],["2027-02-12","20:30","M"],["2027-02-17","20:30","M"],["2027-02-21","14:00","M"],["2027-02-25","20:30","M"]]],["L’Événement","Annie Ernaux","Théâtre du Vieux-Colombier","levenement",[["2027-01-12","19:00","."],["2027-01-13","20:30","L"],["2027-01-14","20:30","L"],["2027-01-15","20:30","."],["2027-01-16","20:30","L"],["2027-01-17","15:00","L"],["2027-01-19","19:00","L"],["2027-01-20","20:30","L"],["2027-01-21","20:30","L"],["2027-01-22","20:30","L"],["2027-01-23","20:30","L"],["2027-01-24","15:00","."],["2027-01-26","19:00","."],["2027-01-27","20:30","."],["2027-01-28","20:30","."],["2027-01-29","20:30","L"],["2027-01-30","20:30","."],["2027-01-31","15:00","L"]]],["Berlin mon garçon","Marie NDiaye","Théâtre du Vieux-Colombier","berlin-mon-garcon",[["2027-02-25","20:30","."],["2027-02-27","20:30","."],["2027-02-28","15:00","."],["2027-03-10","20:30","."],["2027-03-11","20:30","."],["2027-03-14","15:00","L"],["2027-03-16","19:00","."],["2027-03-18","20:30","."],["2027-03-19","20:30","."],["2027-03-21","15:00","."],["2027-03-23","19:00","L"],["2027-03-24","20:30","."],["2027-03-25","20:30","."],["2027-03-26","20:30","."]]],["La Fournaise","Ananda Devi","Studio-Théâtre","la-fournaise",[["2027-02-12","18:30","."],["2027-02-14","18:30","L"],["2027-02-17","18:30","L"],["2027-02-19","18:30","."],["2027-02-21","18:30","L"],["2027-02-24","18:30","."],["2027-02-26","18:30","L"],["2027-02-27","18:30","L"],["2027-03-03","18:30","."],["2027-03-04","18:30","L"],["2027-03-07","18:30","L"],["2027-03-10","18:30","L"],["2027-03-11","18:30","."],["2027-03-12","18:30","L"]]]];
